@@ -1,825 +1,406 @@
-<!DOCTYPE html>
-<html lang="id">
+<!DOCTYPE html><html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kopi Lestari — Natural Care Mataram</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            forest: '#243B28',
-            moss: '#4A6B4E',
-            coffee: '#5C3A21',
-            latte: '#C8A98E',
-            cream: '#F8F5F0',
-            earth: '#3A2E26'
-          },
-          fontFamily: {
-            serif: ['"Playfair Display"', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'sans-serif']
-          }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kopi Lestari - Toko Online</title>
+    <style>
+        :root {
+            --forest: #243B28;
+            --moss: #4A6B4E;
+            --coffee: #5C3A21;
+            --latte: #C8A98E;
+            --cream: #F8F5F0;
+            --earth: #3A2E26;
         }
-      }
-    }
-  </script>
-  <style>
-    body { background-color: #F8F5F0; color: #3A2E26; }
-    .fade-in { animation: fadeIn 0.25s ease-in-out; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-  </style>
+
+        body {
+            font-family: 'Playfair Display', serif;
+            background-color: var(--cream);
+            color: var(--earth);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--latte);
+        }
+
+        h1 {
+            color: var(--forest);
+            margin: 0;
+        }
+
+        .sync-btn {
+            background-color: var(--forest);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            font-family: sans-serif;
+            font-weight: bold;
+        }
+
+        .sync-btn:disabled {
+            background-color: #aaa;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .product-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            color: var(--forest);
+            margin-bottom: 10px;
+        }
+
+        .product-meta {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .product-price {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--coffee);
+            margin-bottom: 15px;
+        }
+
+        .qty-input {
+            width: 60px;
+            padding: 5px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .add-to-cart-btn {
+            background-color: var(--moss);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: sans-serif;
+            font-weight: bold;
+        }
+
+        .order-section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .order-sec-title {
+            color: var(--forest);
+            margin-top: 0;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-family: sans-serif;
+            font-size: 0.9rem;
+            color: #444;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-family: sans-serif;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background-color: var(--coffee);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: sans-serif;
+        }
+
+        .submit-btn:disabled {
+            background-color: #aaa;
+        }
+
+        #cart-list {
+            margin-bottom: 20px;
+            list-style: none;
+            padding: 0;
+            font-family: sans-serif;
+        }
+
+        #cart-list li {
+            background: #f9f9f9;
+            padding: 10px;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--earth);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            display: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+    </style>
 </head>
-<body class="font-sans antialiased min-h-screen flex flex-col">
+<body>
 
-  <!-- TOP SESSION BAR -->
-  <div id="sessionBanner" class="hidden bg-forest text-cream text-xs py-2 px-4">
-    <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-2">
-      <div class="flex items-center gap-2">
-        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
-        <span id="sessionRoleBadge" class="font-semibold uppercase tracking-wider bg-white/15 px-2 py-0.5 rounded"></span>
-        <span id="sessionUserText"></span>
-      </div>
-      <div class="flex items-center gap-3">
-        <span id="sessionExpiryText" class="text-cream/75 hidden sm:inline"></span>
-        <button onclick="logoutUser()" class="bg-red-500/80 hover:bg-red-600 text-white px-2.5 py-1 rounded text-xs font-medium transition">
-          Keluar / Logout
-        </button>
-      </div>
-    </div>
-  </div>
+<div class="container">
+    <header>
+        <h1>Kopi Lestari</h1>
+        <p>Penyeduh Kopi Berkualitas</p>
+    </header>
 
-  <!-- NAVBAR -->
-  <header class="bg-white/90 backdrop-blur-md border-b border-latte/30 sticky top-0 z-40">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('store')">
-        <img src="logo.jpg" alt="Logo Kopi Lestari" onerror="this.style.display='none'" class="w-10 h-10 rounded-full object-cover border border-latte/50 shadow-sm">
-        <div>
-          <h1 class="font-serif font-bold text-lg text-forest leading-tight">Kopi Lestari</h1>
-          <p class="text-[10px] tracking-widest uppercase text-coffee font-semibold">Natural Care • Mataram</p>
-        </div>
-      </div>
+    <button id="sync-btn" class="sync-btn">⟳ Sinkronkan Cloud</button>
 
-      <nav class="flex items-center gap-2 sm:gap-4 text-xs sm:text-sm font-medium">
-        <button onclick="switchView('store')" class="text-forest hover:text-coffee transition">Katalog</button>
-        <button onclick="openOrderHistory()" class="text-forest hover:text-coffee transition">Riwayat Pesanan</button>
-        <button onclick="toggleCartModal()" class="relative bg-cream border border-latte/60 text-earth px-3 py-1.5 rounded-full flex items-center gap-1.5 hover:bg-latte/20 transition">
-          <span>Keranjang</span>
-          <span id="cartBadge" class="bg-coffee text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
-        </button>
-        <button id="navAuthBtn" onclick="openAuthModal('buyer')" class="bg-forest text-cream px-3.5 py-1.5 rounded-full hover:bg-moss transition">
-          Masuk Pembeli
-        </button>
-      </nav>
-    </div>
-  </header>
-
-  <!-- MAIN CONTENT: STOREFRONT -->
-  <main id="storeView" class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-10 fade-in">
-    <!-- Hero Banner -->
-    <section class="bg-gradient-to-br from-forest via-forest to-coffee text-cream rounded-2xl p-6 sm:p-10 mb-8 shadow-md relative overflow-hidden">
-      <div class="grid md:grid-cols-3 gap-6 items-center relative z-10">
-        <div class="md:col-span-2">
-          <span class="inline-block text-[11px] uppercase tracking-widest bg-white/15 px-3 py-1 rounded-full mb-3 font-semibold text-latte">
-            100% Cold Process • Ampas Kopi Lokal Lombok
-          </span>
-          <h2 class="font-serif text-2xl sm:text-4xl font-bold mb-3 leading-snug">
-            Sabun Batang Natural dari Tanah & Kopi Nusantara
-          </h2>
-          <p class="text-sm sm:text-base text-cream/85 mb-5 leading-relaxed">
-            Diformulasikan secara micro-batch dengan minyak zaitun, minyak kelapa murni, dan eksfolian alami ampas kopi pilihan. Curing 4–6 minggu untuk kelembutan maksimal.
-          </p>
-          <div id="buyerPromptCard" class="bg-black/25 border border-white/15 rounded-xl p-4 inline-block">
-            <p class="text-xs text-cream/90 mb-2.5">Masuk akun pembeli untuk menyimpan sesi belanja otomatis selama <strong>7 hari (1 minggu)</strong>.</p>
-            <button onclick="openAuthModal('buyer')" class="bg-latte text-earth font-semibold text-xs px-4 py-2 rounded-lg hover:bg-white transition">
-              Login / Daftar Pembeli
-            </button>
-          </div>
-        </div>
-        <div class="hidden md:flex justify-center">
-          <img src="logo.jpg" alt="Kopi Lestari Brand" onerror="this.style.display='none'" class="w-48 h-48 object-cover rounded-2xl border-2 border-latte/40 shadow-lg">
-        </div>
-      </div>
-    </section>
-
-    <!-- Katalog Header & Sync Status -->
-    <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
-      <div>
-        <h3 class="font-serif text-xl sm:text-2xl font-bold text-forest">Pilihan Varian Sabun Batang</h3>
-        <p id="syncStatusText" class="text-[11px] text-moss font-medium mt-0.5">Menyinkronkan stok real-time...</p>
-      </div>
-      <div class="flex items-center gap-2">
-        <button onclick="syncWithCloud(true)" class="text-xs bg-white border border-latte/60 px-3 py-1 rounded-full text-forest font-semibold hover:bg-cream transition">
-          ↻ Refresh Stok
-        </button>
-        <span class="text-xs bg-white border border-latte/50 px-3 py-1 rounded-full text-coffee font-medium">
-          ±80g / batang
-        </span>
-      </div>
+    <div class="product-grid" id="product-grid">
+        <!-- Produk akan dimuat melalui JavaScript -->
     </div>
 
-    <!-- Product Grid -->
-    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-  </main>
-
-  <!-- MAIN CONTENT: INTERNAL PORTAL (ADMIN / STAFF ONLY) -->
-  <section id="internalView" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-8 fade-in">
-    <div class="bg-white rounded-2xl border border-latte/50 p-6 shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-latte/30 pb-4 mb-6">
-        <div>
-          <span id="portalTag" class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-forest text-cream"></span>
-          <h2 class="font-serif text-2xl font-bold text-forest mt-2">Panel Operasional Internal Kopi Lestari</h2>
-          <p class="text-xs text-earth/70">Kelola verifikasi pembayaran QRIS Mandiri, pesanan pelanggan, dan stok cloud terpusat.</p>
-        </div>
-        <div class="flex gap-2">
-          <button onclick="syncWithCloud(true)" class="text-xs bg-forest text-white px-4 py-2 rounded-lg font-semibold hover:bg-moss">
-            ↻ Sinkronkan Cloud
-          </button>
-          <button onclick="switchView('store')" class="text-xs bg-cream border border-latte px-4 py-2 rounded-lg font-semibold hover:bg-latte/20">
-            ← Kembali ke Toko
-          </button>
-        </div>
-      </div>
-
-      <!-- Admin-only Stock & QRIS Preview -->
-      <div id="adminControls" class="hidden mb-8 grid md:grid-cols-2 gap-6 bg-cream/60 p-4 rounded-xl border border-latte/40">
-        <div>
-          <h4 class="font-bold text-sm text-forest mb-3">Update Stok Varian Cloud (Khusus Admin)</h4>
-          <div id="adminStockList" class="space-y-2 text-xs"></div>
-        </div>
-        <div class="flex flex-col items-center justify-center bg-white p-4 rounded-lg border border-latte/30">
-          <p class="text-xs font-bold text-forest mb-2">QRIS Merchant Aktif (qris.png)</p>
-          <img src="qris.png" alt="QRIS Kopi Lestari" class="w-36 h-36 object-contain border rounded p-1">
-        </div>
-      </div>
-
-      <!-- Orders Management -->
-      <div class="flex items-center justify-between mb-3">
-        <h4 class="font-bold text-base text-forest">Daftar Pesanan Masuk & Verifikasi QRIS</h4>
-        <a href="https://docs.google.com/spreadsheets/d/1a9v7PWbqN3wuaLDtHtFz9LcgomqOnXTTEq2951" target="_blank" class="text-xs text-coffee underline font-semibold">
-          Buka Database Google Sheets ↗
-        </a>
-      </div>
-      <div id="internalOrdersList" class="space-y-3"></div>
+    <div class="order-section">
+        <h2 class="order-sec-title">Keranjang & Pemesanan</h2>
+        <ul id="cart-list">
+            <li>Keranjang masih kosong</li>
+        </ul>
+        <form id="order-form">
+            <div class="form-group">
+                <label for="buyerName">Nama Pembeli:</label>
+                <input type="text" id="buyerName" required>
+            </div>
+            <div class="form-group">
+                <label for="buyerPhone">Nomor WhatsApp:</label>
+                <input type="tel" id="buyerPhone" required>
+            </div>
+            <div class="form-group">
+                <label for="buyerAddress">Alamat Pengiriman:</label>
+                <textarea id="buyerAddress" rows="3" required></textarea>
+            </div>
+            <button type="submit" id="submit-order-btn" class="submit-btn" disabled>Buat Pesanan</button>
+        </form>
     </div>
-  </section>
+</div>
 
-  <!-- FOOTER WITH CLEAR STAFF/ADMIN ACCESS -->
-  <footer class="bg-forest text-cream/80 text-xs py-8 px-4 mt-12">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
-      <div class="text-center sm:text-left">
-        <p class="font-serif font-bold text-base text-white">Kopi Lestari Natural Care</p>
-        <p class="text-cream/70 mt-0.5">Mataram, Lombok — Nusa Tenggara Barat</p>
-      </div>
-      <div class="flex flex-wrap items-center gap-3">
-        <button onclick="openAuthModal('staff')" class="bg-white/10 hover:bg-white/20 text-cream border border-white/20 px-3.5 py-2 rounded-lg font-medium transition">
-          Portal Staff
-        </button>
-        <button onclick="openAuthModal('admin')" class="bg-latte text-earth hover:bg-white px-3.5 py-2 rounded-lg font-bold transition">
-          Portal Admin
-        </button>
-      </div>
-    </div>
-  </footer>
+<div id="notification" class="notification"></div>
 
-  <!-- MODAL: AUTH (BUYER / STAFF / ADMIN) -->
-  <div id="authModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl fade-in">
-      <div class="flex justify-between items-center mb-4">
-        <h3 id="authModalTitle" class="font-serif text-xl font-bold text-forest">Masuk Akun</h3>
-        <button onclick="closeModal('authModal')" class="text-earth/60 hover:text-earth text-xl">&times;</button>
-      </div>
+<script>
+    // MASUKKAN URL WEB APP GOOGLE APPS SCRIPT KAMU DI SINI
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyuq0TDCJfN9eh1Xypgq05-TyCwoxWozg4s99kDdxtpkDF2eFkEHpQK62eBMAcAfw/exec';
 
-      <!-- Role Switch Tabs -->
-      <div class="grid grid-cols-3 gap-1 bg-cream p-1 rounded-lg mb-4 text-xs font-semibold">
-        <button id="tabBuyer" onclick="setAuthTab('buyer')" class="py-1.5 rounded-md transition">Pembeli</button>
-        <button id="tabStaff" onclick="setAuthTab('staff')" class="py-1.5 rounded-md transition">Staff</button>
-        <button id="tabAdmin" onclick="setAuthTab('admin')" class="py-1.5 rounded-md transition">Admin</button>
-      </div>
+    let productsData = [];
+    let cart = [];
 
-      <!-- Buyer Form -->
-      <form id="buyerAuthForm" onsubmit="handleBuyerLogin(event)" class="space-y-3">
-        <div>
-          <label class="block text-xs font-semibold mb-1">Nama Lengkap Pembeli</label>
-          <input type="text" id="buyerName" required placeholder="Contoh: Rina Putri" class="w-full border border-latte rounded-lg px-3 py-2 text-sm">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold mb-1">Nomor WhatsApp</label>
-          <input type="tel" id="buyerPhone" required placeholder="081234567890" class="w-full border border-latte rounded-lg px-3 py-2 text-sm">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold mb-1">Alamat Pengiriman (Mataram / Lombok)</label>
-          <textarea id="buyerAddress" required rows="2" placeholder="Jalan, Kelurahan, Kecamatan..." class="w-full border border-latte rounded-lg px-3 py-2 text-sm"></textarea>
-        </div>
-        <p class="text-[11px] text-coffee bg-cream p-2.5 rounded-lg">
-          Sesi login pembeli berlaku otomatis selama <strong>7 hari</strong> dan tidak dapat mengakses portal internal Staff/Admin.
-        </p>
-        <button type="submit" class="w-full bg-forest text-white font-semibold py-2.5 rounded-lg hover:bg-moss transition text-sm">
-          Mulai Belanja (Sesi 7 Hari)
-        </button>
-      </form>
+    const syncBtn = document.getElementById('sync-btn');
+    const productGrid = document.getElementById('product-grid');
+    const cartList = document.getElementById('cart-list');
+    const orderForm = document.getElementById('order-form');
+    const submitOrderBtn = document.getElementById('submit-order-btn');
+    const notification = document.getElementById('notification');
 
-      <!-- Internal PIN Form -->
-      <form id="internalAuthForm" onsubmit="handleInternalLogin(event)" class="hidden space-y-3">
-        <div>
-          <label class="block text-xs font-semibold mb-1">Nama Petugas</label>
-          <input type="text" id="internalName" required placeholder="Nama Petugas" class="w-full border border-latte rounded-lg px-3 py-2 text-sm">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold mb-1">PIN Akses Internal</label>
-          <input type="password" id="internalPin" required placeholder="Masukkan PIN" class="w-full border border-latte rounded-lg px-3 py-2 text-sm">
-        </div>
-        <button type="submit" class="w-full bg-coffee text-white font-semibold py-2.5 rounded-lg hover:bg-forest transition text-sm">
-          Masuk ke Portal Internal
-        </button>
-      </form>
-    </div>
-  </div>
+    function notify(message) {
+        notification.textContent = message;
+        notification.style.display = 'block';
+        setTimeout(() => {
+            notification.style.display = 'none';
+        }, 3000);
+    }
 
-  <!-- MODAL: CART & QRIS CHECKOUT -->
-  <div id="cartModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl max-h-[90vh] overflow-y-auto fade-in">
-      <div class="flex justify-between items-center border-b border-latte/30 pb-3 mb-4">
-        <h3 class="font-serif text-xl font-bold text-forest">Keranjang & Pembayaran QRIS</h3>
-        <button onclick="closeModal('cartModal')" class="text-earth/60 hover:text-earth text-xl">&times;</button>
-      </div>
-
-      <div id="cartItemsContainer" class="space-y-3 mb-4"></div>
-
-      <div id="checkoutSection" class="hidden border-t border-latte/30 pt-4 space-y-4">
-        <div class="flex justify-between items-center font-bold text-base text-forest">
-          <span>Total Pembayaran:</span>
-          <span id="cartTotalDisplay">Rp0</span>
-        </div>
-
-        <!-- QRIS Merchant Display -->
-        <div class="bg-cream border border-latte/60 rounded-xl p-4 text-center">
-          <p class="text-xs font-bold text-forest uppercase tracking-wider mb-1">Scan QRIS Merchant Mandiri</p>
-          <p class="text-[11px] text-earth/75 mb-3">A.n. Kopi Lestari Natural Care — Nominal sesuai total di atas</p>
-          <img src="qris.png" alt="QRIS Kopi Lestari" class="w-52 h-52 mx-auto object-contain bg-white p-2 rounded-lg border border-latte/40 shadow-sm">
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold mb-1">Upload Bukti Transfer QRIS (Screenshot)</label>
-          <input type="file" id="paymentProofInput" accept="image/*" class="w-full text-xs border border-latte rounded-lg p-2 bg-white">
-        </div>
-
-        <button id="submitOrderBtn" onclick="submitOrder()" class="w-full bg-forest text-white font-bold py-3 rounded-xl hover:bg-moss transition text-sm">
-          Konfirmasi Pesanan & Kirim Bukti Bayar
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL: PRODUCT DETAIL -->
-  <div id="detailModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl fade-in">
-      <div class="flex justify-between items-start mb-3">
-        <h3 id="detailTitle" class="font-serif text-xl font-bold text-forest"></h3>
-        <button onclick="closeModal('detailModal')" class="text-earth/60 hover:text-earth text-xl">&times;</button>
-      </div>
-      <img id="detailImg" src="produk.jpg" alt="Detail Sabun" class="w-full h-48 object-cover rounded-xl mb-3 border border-latte/40">
-      <p id="detailDesc" class="text-xs text-earth/80 leading-relaxed mb-3"></p>
-      <div class="bg-cream p-3 rounded-lg text-xs space-y-1 mb-4">
-        <p><strong>Komposisi Utama:</strong> Minyak Zaitun, Minyak Kelapa Murni, Shea Butter, Ampas Kopi Lokal Lombok, NaOH, Air Suling.</p>
-        <p><strong>Berat Bersih:</strong> ±80g (Proses Cold Process Curing 4–6 Minggu).</p>
-      </div>
-      <button id="detailAddBtn" class="w-full bg-forest text-white font-semibold py-2.5 rounded-lg text-sm">
-        + Tambah ke Keranjang
-      </button>
-    </div>
-  </div>
-
-  <!-- MODAL: BUYER ORDER HISTORY -->
-  <div id="historyModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl max-h-[85vh] overflow-y-auto fade-in">
-      <div class="flex justify-between items-center border-b border-latte/30 pb-3 mb-4">
-        <h3 class="font-serif text-xl font-bold text-forest">Riwayat Pesanan Saya</h3>
-        <button onclick="closeModal('historyModal')" class="text-earth/60 hover:text-earth text-xl">&times;</button>
-      </div>
-      <div id="buyerHistoryList" class="space-y-3 text-xs"></div>
-    </div>
-  </div>
-
-  <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbyuqOTDCJfN9eh1Xypgq05-TyCwoxWozg4s99kDdxtpkDF2eFkieHHPQK62eibMArAvIw/exec';
-    const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
-    const PINS = { admin: 'admin123', staff: 'staff123' };
-
-    const productMeta = [
-      {
-        id: 'KL-01',
-        name: 'Sabun Kopi Robusta Lombok Original',
-        tag: 'BEST SELLER',
-        tagColor: 'bg-forest',
-        price: 28000,
-        stock: 13,
-        img: 'produk.jpg',
-        desc: 'Eksfoliasi lembut dengan ampas kopi lokal Lombok yang dikeringkan higienis. Membantu mengangkat sel kulit mati dan menyegarkan kulit.'
-      },
-      {
-        id: 'KL-02',
-        name: 'Sabun Kopi & Madu Hutan Sumbawa',
-        tag: 'MELEMBAPKAN',
-        tagColor: 'bg-coffee',
-        price: 32000,
-        stock: 0,
-        img: 'produk.jpg',
-        desc: 'Perpaduan ampas kopi halus dan madu alami Sumbawa untuk menjaga kelembapan kulit kering sekaligus memberi aroma hangat menenangkan.'
-      },
-      {
-        id: 'KL-03',
-        name: 'Sabun Kopi Peppermint & Eucalyptus',
-        tag: 'MENYEGARKAN',
-        tagColor: 'bg-moss',
-        price: 30000,
-        stock: 0,
-        img: 'produk.jpg',
-        desc: 'Sensasi dingin alami dari minyak esensial peppermint yang cocok digunakan setelah beraktivitas seharian di bawah terik matahari.'
-      }
-    ];
-
-    let products = JSON.parse(localStorage.getItem('kl_products')) || productMeta;
-    let orders = JSON.parse(localStorage.getItem('kl_orders')) || [];
-    let cart = JSON.parse(localStorage.getItem('kl_cart')) || [];
-    let activeAuthRole = 'buyer';
-
-    async function syncWithCloud(showAlert = false) {
-      const statusEl = document.getElementById('syncStatusText');
-      if (statusEl) statusEl.textContent = 'Menyinkronkan stok dengan database cloud...';
-      try {
-        const res = await fetch(API_URL + '?t=' + Date.now());
-        const data = await res.json();
-        if (data && data.status === 'success' && Array.isArray(data.products) && data.products.length > 0) {
-          products = data.products.map((item, index) => {
-            const fallback = productMeta[index] || productMeta[0];
-            return {
-              id: item.id || fallback.id,
-              name: item.name || fallback.name,
-              tag: fallback.tag,
-              tagColor: fallback.tagColor,
-              price: Number(item.price) > 0 ? Number(item.price) : fallback.price,
-              stock: Number(item.stock) >= 0 ? Number(item.stock) : 0,
-              img: 'produk.jpg',
-              desc: fallback.desc
-            };
-          });
-          localStorage.setItem('kl_products', JSON.stringify(products));
-          renderProducts();
-          if (!document.getElementById('internalView').classList.contains('hidden')) {
-            renderInternalPortal();
-          }
-          if (statusEl) statusEl.textContent = '✓ Stok tersinkronisasi real-time dengan Google Sheets';
-          if (showAlert) alert('Stok berhasil disinkronkan dari database Google Sheets!');
+    async function loadProducts() {
+        syncBtn.disabled = true;
+        syncBtn.textContent = 'Menyinkronkan...';
+        try {
+            const response = await fetch(SCRIPT_URL);
+            const data = await response.json();
+            if (data.status === 'success') {
+                productsData = data.products;
+                renderProducts();
+                notify('Stok berhasil diperbarui dari cloud!');
+            } else {
+                notify('Gagal memuat produk.');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            notify('Gagal terhubung ke cloud. Pastikan deployment Apps Script berstatus "Siapa saja"');
+        } finally {
+            syncBtn.disabled = false;
+            syncBtn.textContent = '⟳ Sinkronkan Cloud';
         }
-      } catch (err) {
-        if (statusEl) statusEl.textContent = 'Mode offline (menampilkan stok tersimpan terakhir)';
-        if (showAlert) alert('Gagal terhubung ke cloud. Pastikan deployment Apps Script berstatus "Siapa saja" (Anyone).');
-      }
-    }
-
-    function getSession() {
-      const raw = localStorage.getItem('kl_session');
-      if (!raw) return null;
-      const session = JSON.parse(raw);
-      if (session.expiresAt && Date.now() > session.expiresAt) {
-        localStorage.removeItem('kl_session');
-        return null;
-      }
-      return session;
-    }
-
-    function updateSessionUI() {
-      const session = getSession();
-      const banner = document.getElementById('sessionBanner');
-      const navAuthBtn = document.getElementById('navAuthBtn');
-      const buyerPromptCard = document.getElementById('buyerPromptCard');
-
-      if (!session) {
-        banner.classList.add('hidden');
-        navAuthBtn.textContent = 'Masuk Pembeli';
-        navAuthBtn.onclick = () => openAuthModal('buyer');
-        buyerPromptCard.classList.remove('hidden');
-        switchView('store');
-        return;
-      }
-
-      banner.classList.remove('hidden');
-      document.getElementById('sessionRoleBadge').textContent = session.role;
-      document.getElementById('sessionUserText').textContent = `Halo, ${session.name}`;
-
-      if (session.role === 'buyer') {
-        const daysLeft = Math.max(1, Math.ceil((session.expiresAt - Date.now()) / (24 * 60 * 60 * 1000)));
-        document.getElementById('sessionExpiryText').textContent = `Sesi aktif (${daysLeft} hari tersisa)`;
-        navAuthBtn.textContent = session.name.split(' ')[0];
-        navAuthBtn.onclick = () => openOrderHistory();
-        buyerPromptCard.classList.add('hidden');
-        switchView('store');
-      } else {
-        document.getElementById('sessionExpiryText').textContent = 'Mode Akses Internal';
-        navAuthBtn.textContent = 'Panel ' + session.role.toUpperCase();
-        navAuthBtn.onclick = () => switchView('internal');
-        buyerPromptCard.classList.add('hidden');
-        switchView('internal');
-      }
-    }
-
-    function switchView(view) {
-      const session = getSession();
-      const storeView = document.getElementById('storeView');
-      const internalView = document.getElementById('internalView');
-
-      if (view === 'internal') {
-        if (!session || (session.role !== 'admin' && session.role !== 'staff')) {
-          alert('Akses ditolak. Halaman ini khusus untuk Admin dan Staff.');
-          openAuthModal('staff');
-          return;
-        }
-        storeView.classList.add('hidden');
-        internalView.classList.remove('hidden');
-        renderInternalPortal();
-      } else {
-        internalView.classList.add('hidden');
-        storeView.classList.remove('hidden');
-        renderProducts();
-      }
     }
 
     function renderProducts() {
-      const grid = document.getElementById('productGrid');
-      grid.innerHTML = products.map(p => `
-        <div class="bg-white rounded-2xl border border-latte/40 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
-          <div class="relative h-52 bg-cream overflow-hidden">
-            <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover">
-            <span class="absolute top-3 left-3 ${p.tagColor} text-white text-[10px] font-bold px-2.5 py-1 rounded-full tracking-wider">
-              ${p.tag}
-            </span>
-            <span class="absolute bottom-2.5 right-2.5 ${p.stock > 0 ? 'bg-black/70' : 'bg-red-700'} text-white text-[11px] px-2.5 py-0.5 rounded-full">
-              ${p.stock > 0 ? 'Stok: ' + p.stock + ' batang' : 'Stok Habis'}
-            </span>
-          </div>
-          <div class="p-5 flex-1 flex flex-col justify-between">
-            <div>
-              <h4 class="font-serif font-bold text-lg text-forest mb-1.5">${p.name}</h4>
-              <p class="text-xs text-earth/75 leading-relaxed mb-4">${p.desc}</p>
-            </div>
-            <div class="flex items-center justify-between pt-3 border-t border-latte/30">
-              <div>
-                <span class="block text-[10px] text-earth/60">Harga</span>
-                <span class="font-bold text-base text-coffee">Rp${p.price.toLocaleString('id-ID')}</span>
-              </div>
-              <div class="flex gap-2">
-                <button onclick="openProductDetail('${p.id}')" class="text-xs border border-latte px-3 py-1.5 rounded-lg font-medium hover:bg-cream transition">
-                  Detail
-                </button>
-                <button onclick="addToCart('${p.id}')" ${p.stock <= 0 ? 'disabled' : ''} class="text-xs bg-forest text-white px-3.5 py-1.5 rounded-lg font-semibold hover:bg-moss transition disabled:opacity-40">
-                  ${p.stock > 0 ? '+ Beli' : 'Habis'}
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      `).join('');
+        productGrid.innerHTML = '';
+        productsData.forEach(product => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                <div>
+                    <div class="product-name">${product.name}</div>
+                    <div class="product-meta">Stok Tersedia: ${product.stock}</div>
+                    <div class="product-price">Rp${product.price.toLocaleString('id-ID')}</div>
+                </div>
+                <div>
+                    <input type="number" class="qty-input" id="qty-${product.id}" value="1" min="1" max="${product.stock}">
+                    <button class="add-to-cart-btn" onclick="addToCart('${product.id}')" ${product.stock <= 0 ? 'disabled' : ''}>
+                        ${product.stock <= 0 ? 'Habis' : 'Tambah ke Keranjang'}
+                    </button>
+                </div>
+            `;
+            productGrid.appendChild(card);
+        });
     }
 
-    function openProductDetail(id) {
-      const p = products.find(item => item.id === id);
-      if (!p) return;
-      document.getElementById('detailTitle').textContent = p.name;
-      document.getElementById('detailImg').src = p.img;
-      document.getElementById('detailDesc').textContent = p.desc;
-      const btn = document.getElementById('detailAddBtn');
-      btn.disabled = p.stock <= 0;
-      btn.textContent = p.stock > 0 ? '+ Tambah ke Keranjang' : 'Stok Habis';
-      btn.onclick = () => {
-        addToCart(p.id);
-        closeModal('detailModal');
-      };
-      document.getElementById('detailModal').classList.remove('hidden');
+    window.addToCart = function(productId) {
+        const product = productsData.find(p => p.id === productId);
+        const qtyInput = document.getElementById(`qty-${productId}`);
+        const qty = parseInt(qtyInput.value) || 1;
+
+        if (product && qty > 0 && qty <= product.stock) {
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.qty += qty;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    qty: qty
+                });
+            }
+            updateCartUI();
+            notify(`${product.name} ditambahkan ke keranjang.`);
+        } else {
+            notify('Jumlah tidak valid atau melebihi stok.');
+        }
+    };
+
+    function updateCartUI() {
+        if (cart.length === 0) {
+            cartList.innerHTML = '<li>Keranjang masih kosong</li>';
+            submitOrderBtn.disabled = true;
+            return;
+        }
+
+        cartList.innerHTML = '';
+        let total = 0;
+        cart.forEach(item => {
+            const subtotal = item.price * item.qty;
+            total += subtotal;
+            const li = document.createElement('li');
+            li.innerHTML = `
+                <span>${item.name} (${item.qty}x)</span>
+                <span>Rp${subtotal.toLocaleString('id-ID')}</span>
+            `;
+            cartList.appendChild(li);
+        });
+
+        const totalLi = document.createElement('li');
+        totalLi.style.fontWeight = 'bold';
+        totalLi.style.borderTop = '1px solid #ccc';
+        totalLi.style.marginTop = '10px';
+        totalLi.style.paddingTop = '10px';
+        totalLi.innerHTML = `<span>Total:</span><span>Rp${total.toLocaleString('id-ID')}</span>`;
+        cartList.appendChild(totalLi);
+
+        submitOrderBtn.disabled = false;
     }
 
-    function addToCart(id) {
-      const session = getSession();
-      if (session && session.role !== 'buyer') {
-        alert('Anda sedang masuk sebagai ' + session.role.toUpperCase() + '. Silakan logout untuk berbelanja sebagai pembeli.');
-        return;
-      }
-      const p = products.find(item => item.id === id);
-      if (!p || p.stock <= 0) return;
+    orderForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        submitOrderBtn.disabled = true;
+        submitOrderBtn.textContent = 'Mengirim Pesanan...';
 
-      const existing = cart.find(c => c.id === id);
-      if (existing) {
-        if (existing.qty < p.stock) existing.qty++;
-        else return alert('Jumlah melebihi stok tersedia.');
-      } else {
-        cart.push({ id: p.id, name: p.name, price: p.price, qty: 1 });
-      }
-      saveCart();
-      updateCartBadge();
-    }
-
-    function saveCart() {
-      localStorage.setItem('kl_cart', JSON.stringify(cart));
-    }
-
-    function updateCartBadge() {
-      const total = cart.reduce((sum, item) => sum + item.qty, 0);
-      document.getElementById('cartBadge').textContent = total;
-    }
-
-    function toggleCartModal() {
-      const session = getSession();
-      if (!session || session.role !== 'buyer') {
-        openAuthModal('buyer');
-        return;
-      }
-      renderCart();
-      document.getElementById('cartModal').classList.remove('hidden');
-    }
-
-    function renderCart() {
-      const container = document.getElementById('cartItemsContainer');
-      const checkoutSec = document.getElementById('checkoutSection');
-
-      if (cart.length === 0) {
-        container.innerHTML = '<p class="text-xs text-center text-earth/60 py-6">Keranjang belanja masih kosong.</p>';
-        checkoutSec.classList.add('hidden');
-        return;
-      }
-
-      checkoutSec.classList.remove('hidden');
-      let total = 0;
-      container.innerHTML = cart.map((item, idx) => {
-        const sub = item.price * item.qty;
-        total += sub;
-        return `
-          <div class="flex items-center justify-between bg-cream/70 p-3 rounded-xl text-xs">
-            <div>
-              <p class="font-bold text-forest">${item.name}</p>
-              <p class="text-earth/70">Rp${item.price.toLocaleString('id-ID')} x ${item.qty}</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <button onclick="changeQty(${idx}, -1)" class="w-6 h-6 rounded bg-white border border-latte font-bold">-</button>
-              <span class="font-bold">${item.qty}</span>
-              <button onclick="changeQty(${idx}, 1)" class="w-6 h-6 rounded bg-white border border-latte font-bold">+</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-      document.getElementById('cartTotalDisplay').textContent = 'Rp' + total.toLocaleString('id-ID');
-    }
-
-    function changeQty(idx, delta) {
-      const item = cart[idx];
-      const prod = products.find(p => p.id === item.id);
-      item.qty += delta;
-      if (item.qty <= 0) cart.splice(idx, 1);
-      else if (prod && item.qty > prod.stock) item.qty = prod.stock;
-      saveCart();
-      updateCartBadge();
-      renderCart();
-    }
-
-    function submitOrder() {
-      const session = getSession();
-      if (!session || session.role !== 'buyer') return openAuthModal('buyer');
-      const fileInput = document.getElementById('paymentProofInput');
-      if (!fileInput.files || !fileInput.files[0]) {
-        alert('Mohon unggah foto/screenshot bukti pembayaran QRIS terlebih dahulu.');
-        return;
-      }
-
-      const btn = document.getElementById('submitOrderBtn');
-      btn.disabled = true;
-      btn.textContent = 'Mengirim pesanan ke server...';
-
-      const reader = new FileReader();
-      reader.onload = async function(e) {
-        const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-        const newOrder = {
-          id: 'KL-' + Date.now().toString().slice(-6),
-          buyerName: session.name,
-          buyerPhone: session.phone,
-          buyerAddress: session.address,
-          items: [...cart],
-          total: total,
-          proofImg: e.target.result,
-          status: 'Menunggu Verifikasi QRIS',
-          createdAt: new Date().toLocaleString('id-ID')
+        const orderData = {
+            id: 'ORD-' + Date.now(),
+            createdAt: new Date().toISOString(),
+            buyerName: document.getElementById('buyerName').value,
+            buyerPhone: document.getElementById('buyerPhone').value,
+            buyerAddress: document.getElementById('buyerAddress').value,
+            items: cart,
+            total: cart.reduce((sum, item) => sum + (item.price * item.qty), 0),
+            status: 'Baru'
         };
 
         try {
-          await fetch(API_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'createOrder', order: newOrder })
-          });
-        } catch (err) {
-          console.error(err);
+            const response = await fetch(SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors', // Penting untuk menghindari CORS issue pada Google Apps Script
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    action: 'createOrder',
+                    order: orderData
+                })
+            });
+
+            // Karena menggunakan no-cors, kita anggap sukses jika request berhasil dikirim
+            notify('Pesanan Anda telah diterima!');
+            cart = [];
+            updateCartUI();
+            orderForm.reset();
+            loadProducts(); // Update stok secara otomatis di web
+
+        } catch (error) {
+            console.error('Error:', error);
+            notify('Terjadi kesalahan saat mengirim pesanan.');
+        } finally {
+            submitOrderBtn.disabled = false;
+            submitOrderBtn.textContent = 'Buat Pesanan';
         }
+    });
 
-        cart.forEach(c => {
-          const p = products.find(prod => prod.id === c.id);
-          if (p) p.stock = Math.max(0, p.stock - c.qty);
-        });
+    syncBtn.addEventListener('click', loadProducts);
 
-        orders.unshift(newOrder);
-        localStorage.setItem('kl_orders', JSON.stringify(orders));
-        localStorage.setItem('kl_products', JSON.stringify(products));
-        cart = [];
-        saveCart();
-        updateCartBadge();
-        renderProducts();
-        btn.disabled = false;
-        btn.textContent = 'Konfirmasi Pesanan & Kirim Bukti Bayar';
-        closeModal('cartModal');
-        alert('Pesanan berhasil terkirim dan stok terupdate otomatis!');
-        setTimeout(() => syncWithCloud(false), 1500);
-      };
-      reader.readAsDataURL(fileInput.files[0]);
-    }
+    // Muat data produk saat pertama kali dibuka
+    loadProducts();
 
-    function openOrderHistory() {
-      const session = getSession();
-      if (!session || session.role !== 'buyer') return openAuthModal('buyer');
-      const myOrders = orders.filter(o => o.buyerPhone === session.phone);
-      const list = document.getElementById('buyerHistoryList');
-      if (myOrders.length === 0) {
-        list.innerHTML = '<p class="text-center text-earth/60 py-6">Belum ada riwayat pesanan untuk nomor ini.</p>';
-      } else {
-        list.innerHTML = myOrders.map(o => `
-          <div class="border border-latte/50 rounded-xl p-3.5 bg-cream/40">
-            <div class="flex justify-between font-bold text-forest mb-1">
-              <span>${o.id}</span>
-              <span class="text-coffee">${o.status}</span>
-            </div>
-            <p class="text-[11px] text-earth/70 mb-2">${o.createdAt}</p>
-            <p class="mb-1">${o.items.map(i => `${i.name} (${i.qty}x)`).join(', ')}</p>
-            <p class="font-bold">Total: Rp${o.total.toLocaleString('id-ID')}</p>
-          </div>
-        `).join('');
-      }
-      document.getElementById('historyModal').classList.remove('hidden');
-    }
-
-    function renderInternalPortal() {
-      const session = getSession();
-      if (!session) return;
-      document.getElementById('portalTag').textContent = 'ROLE: ' + session.role.toUpperCase();
-
-      const adminControls = document.getElementById('adminControls');
-      if (session.role === 'admin') {
-        adminControls.classList.remove('hidden');
-        document.getElementById('adminStockList').innerHTML = products.map((p, idx) => `
-          <div class="flex items-center justify-between bg-white p-2 rounded border border-latte/40">
-            <span class="font-medium">${p.name}</span>
-            <div class="flex items-center gap-1.5">
-              <input type="number" id="stockInput-${idx}" value="${p.stock}" class="w-16 border rounded px-2 py-1 text-center">
-              <button onclick="updateProductStock(${idx})" class="bg-forest text-white px-2.5 py-1 rounded">Simpan</button>
-            </div>
-          </div>
-        `).join('');
-      } else {
-        adminControls.classList.add('hidden');
-      }
-
-      const list = document.getElementById('internalOrdersList');
-      if (orders.length === 0) {
-        list.innerHTML = '<p class="text-xs text-earth/60 py-4">Belum ada pesanan lokal di perangkat ini. Cek tab "Pesanan" di Google Sheets untuk semua pesanan dari seluruh pembeli.</p>';
-        return;
-      }
-
-      list.innerHTML = orders.map((o, idx) => `
-        <div class="border border-latte/50 rounded-xl p-4 bg-cream/30 flex flex-col sm:flex-row justify-between gap-4 text-xs">
-          <div class="space-y-1">
-            <div class="flex items-center gap-2">
-              <span class="font-bold text-sm text-forest">${o.id}</span>
-              <span class="px-2 py-0.5 rounded bg-coffee/15 text-coffee font-semibold">${o.status}</span>
-            </div>
-            <p><strong>Pembeli:</strong> ${o.buyerName} (${o.buyerPhone})</p>
-            <p><strong>Alamat:</strong> ${o.buyerAddress}</p>
-            <p><strong>Item:</strong> ${o.items.map(i => `${i.name} (${i.qty}x)`).join(', ')}</p>
-            <p class="font-bold text-forest">Total: Rp${o.total.toLocaleString('id-ID')}</p>
-          </div>
-          <div class="flex flex-col items-end justify-between gap-2">
-            <a href="${o.proofImg}" target="_blank" class="text-coffee underline font-semibold">Lihat Bukti QRIS</a>
-            <div class="flex gap-2">
-              <button onclick="setOrderStatus(${idx}, 'Lunas & Diproses')" class="bg-emerald-700 text-white px-3 py-1.5 rounded font-semibold">Verifikasi Lunas</button>
-              <button onclick="setOrderStatus(${idx}, 'Dikirim')" class="bg-forest text-white px-3 py-1.5 rounded font-semibold">Tandai Dikirim</button>
-            </div>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    async function updateProductStock(idx) {
-      const val = parseInt(document.getElementById(`stockInput-${idx}`).value, 10);
-      if (!isNaN(val) && val >= 0) {
-        products[idx].stock = val;
-        localStorage.setItem('kl_products', JSON.stringify(products));
-        renderProducts();
-        try {
-          await fetch(API_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-              action: 'updateStock',
-              id: products[idx].id,
-              name: products[idx].name,
-              stock: val
-            })
-          });
-          alert('Stok berhasil diperbarui ke Google Sheets! Semua perangkat akan melihat stok terbaru.');
-        } catch (e) {
-          alert('Stok diperbarui di lokal, gagal sinkron ke cloud.');
-        }
-      }
-    }
-
-    function setOrderStatus(idx, status) {
-      orders[idx].status = status;
-      localStorage.setItem('kl_orders', JSON.stringify(orders));
-      renderInternalPortal();
-    }
-
-    function openAuthModal(role = 'buyer') {
-      setAuthTab(role);
-      document.getElementById('authModal').classList.remove('hidden');
-    }
-
-    function setAuthTab(role) {
-      activeAuthRole = role;
-      const buyerForm = document.getElementById('buyerAuthForm');
-      const internalForm = document.getElementById('internalAuthForm');
-      const tabs = { buyer: 'tabBuyer', staff: 'tabStaff', admin: 'tabAdmin' };
-
-      Object.keys(tabs).forEach(r => {
-        const el = document.getElementById(tabs[r]);
-        if (r === role) el.className = 'py-1.5 rounded-md bg-forest text-white transition';
-        else el.className = 'py-1.5 rounded-md text-earth/70 hover:text-earth transition';
-      });
-
-      if (role === 'buyer') {
-        document.getElementById('authModalTitle').textContent = 'Login / Daftar Pembeli';
-        buyerForm.classList.remove('hidden');
-        internalForm.classList.add('hidden');
-      } else {
-        document.getElementById('authModalTitle').textContent = `Portal Internal (${role.toUpperCase()})`;
-        buyerForm.classList.add('hidden');
-        internalForm.classList.remove('hidden');
-      }
-    }
-
-    function handleBuyerLogin(e) {
-      e.preventDefault();
-      const session = {
-        role: 'buyer',
-        name: document.getElementById('buyerName').value.trim(),
-        phone: document.getElementById('buyerPhone').value.trim(),
-        address: document.getElementById('buyerAddress').value.trim(),
-        expiresAt: Date.now() + SEVEN_DAYS_MS
-      };
-      localStorage.setItem('kl_session', JSON.stringify(session));
-      closeModal('authModal');
-      updateSessionUI();
-    }
-
-    function handleInternalLogin(e) {
-      e.preventDefault();
-      const name = document.getElementById('internalName').value.trim();
-      const pin = document.getElementById('internalPin').value.trim();
-
-      if (pin !== PINS[activeAuthRole]) {
-        alert('PIN salah untuk akses ' + activeAuthRole.toUpperCase() + '.');
-        return;
-      }
-
-      const session = {
-        role: activeAuthRole,
-        name: name
-      };
-      localStorage.setItem('kl_session', JSON.stringify(session));
-      closeModal('authModal');
-      updateSessionUI();
-    }
-
-    function logoutUser() {
-      localStorage.removeItem('kl_session');
-      updateSessionUI();
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.add('hidden');
-    }
-
-    updateSessionUI();
-    updateCartBadge();
-    renderProducts();
-    syncWithCloud(false);
-  </script>
+</script>
 </body>
 </html>
